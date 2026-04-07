@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [".docs", ".plan", ".github", "dist", "node_modules", "*.tsbuildinfo"],
+  "sortImports": {
+    "newlinesBetween": false
+  },
+  "sortPackageJson": {}
+}
