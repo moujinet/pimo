@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Fragment } from "react";
 import { APP_COMMIT_TIME, APP_VERSION } from "~/contracts";
+import { TimeAgo } from "../time-ago";
 import { NavFooterColorMode } from "./footer/color-mode";
 import { NavFooterLanguage } from "./footer/language";
 import { NavFooterMagicKeys } from "./footer/magic-keys";
@@ -14,6 +15,8 @@ export function NavFooter() {
 
   const len = footLinks.length;
 
+  console.log(APP_COMMIT_TIME, new Date(APP_COMMIT_TIME));
+
   return (
     <footer className="flex flex-col gap-4 text-muted-foreground">
       <div className="flex gap-6">
@@ -23,7 +26,9 @@ export function NavFooter() {
       </div>
       <div className="flex flex-col gap-2 text-xs">
         <p>
-          Built at {APP_COMMIT_TIME === "unknown" ? "now" : APP_COMMIT_TIME} &#183;{" "}
+          Built{" "}
+          {APP_COMMIT_TIME === "unknown" ? "now" : <TimeAgo date={new Date(APP_COMMIT_TIME)} />}{" "}
+          &#183;{" "}
           <a
             href={"https://github.com/moujinet/pimo/releases/tag/v" + APP_VERSION}
             target="_blank"

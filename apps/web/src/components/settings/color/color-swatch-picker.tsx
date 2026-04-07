@@ -1,17 +1,20 @@
 import { LucideCheck } from "lucide-react";
-import { AppearanceColor } from "~/hooks/use-appearance";
 import { cn } from "~/lib/utils";
 import { ColorSwatch } from "./color-swatch";
 
 interface ColorSwatchPickerProps {
-  colors: AppearanceColor[];
+  colors: Array<{
+    label: string;
+    color: string;
+    value?: string;
+  }>;
   value?: string;
   onChange?: (color: string) => void;
 }
 
 export function ColorSwatchPicker({ colors, value, onChange }: ColorSwatchPickerProps) {
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center gap-4 flex-wrap">
       {colors.map((c) => {
         const val = c.value === undefined ? c.color : c.value;
         const isCurrent = val === value;
@@ -19,7 +22,7 @@ export function ColorSwatchPicker({ colors, value, onChange }: ColorSwatchPicker
         return (
           <div
             key={c.label}
-            className={cn("p-0.75 rounded-full", { "ring-2 ring-(--ring-color)": isCurrent })}
+            className={cn("p-0.75 rounded-3xl", { "ring-2 ring-(--ring-color)": isCurrent })}
             style={{ "--ring-color": c.color } as React.CSSProperties}
           >
             <ColorSwatch

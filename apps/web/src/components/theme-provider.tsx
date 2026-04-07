@@ -26,7 +26,7 @@ interface ThemeProviderState extends ThemeProviderStateValue {
 
 const defaultStateValue: ThemeProviderStateValue = {
   colorMode: "system",
-  primaryColor: "oklch(0.7221 0.106 177.844)",
+  primaryColor: "oklch(70.4% 0.14 182.503)",
   neutralColor: "",
   radius: "0.45rem",
 };

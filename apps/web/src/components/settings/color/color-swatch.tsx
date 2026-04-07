@@ -1,3 +1,4 @@
+import { CommonTooltip } from "~/components/common/tooltip";
 import { cn } from "~/lib/utils";
 
 interface ColorSwatchProps extends React.ComponentProps<"button"> {
@@ -8,13 +9,15 @@ interface ColorSwatchProps extends React.ComponentProps<"button"> {
 
 export function ColorSwatch({ label, color, className, children, ...props }: ColorSwatchProps) {
   return (
-    <button
-      aria-label={label}
-      className={cn("size-6 rounded-full", className)}
-      style={{ backgroundColor: color }}
-      {...props}
-    >
-      {children}
-    </button>
+    <CommonTooltip content={label} asChild>
+      <button
+        aria-label={label}
+        className={cn("size-6 rounded-2xl transition-colors ring-current hover:ring-2", className)}
+        style={{ backgroundColor: color }}
+        {...props}
+      >
+        {children}
+      </button>
+    </CommonTooltip>
   );
 }

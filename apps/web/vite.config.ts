@@ -25,7 +25,7 @@ export default defineConfig(async () => {
 
   let commitTime;
   try {
-    commitTime = await git.show(["-s", "--format=%cI"]);
+    commitTime = await git.show(["-s", "--format=%ci"]);
   } catch {
     commitTime = "unknown";
   }
