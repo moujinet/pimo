@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>Pimo (Alpha)</title>
+    <script>
+      (function () {
+        const html = document.documentElement;
+        const local = localStorage.getItem("pimo-theme")
+          ? JSON.parse(localStorage.getItem("pimo-theme"))
+          : {};
+
+        if (local.colorMode) html.classList.add(local.colorMode);
+        if (local.neutralColor) html.classList.add(local.neutralColor);
+        if (local.primaryColor) html.style.setProperty("--custom-primary", local.primaryColor);
+        if (local.radius) html.style.setProperty("--custom-radius", local.radius);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "name": "web",
+  "version": "0.0.0",
+  "private": true,
+  "homepage": "https://github.com/moujinet/pimo",
+  "bugs": {
+    "url": "https://github.com/moujinet/pimo/issues"
+  },
+  "license": "MIT",
+  "author": "Allen Luo <luoyi@mouji.net>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moujinet/pimo.git",
+    "directory": "apps/web"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "catalog:assets",
+    "@fontsource/khand": "catalog:assets",
+    "@tanstack/react-form": "catalog:prod",
+    "@tanstack/react-query": "catalog:prod",
+    "@tanstack/react-router": "catalog:prod",
+    "class-variance-authority": "catalog:prod",
+    "clsx": "catalog:prod",
+    "cmdk": "catalog:prod",
+    "lucide-react": "catalog:assets",
+    "motion": "catalog:prod",
+    "radix-ui": "catalog:prod",
+    "react": "catalog:prod",
+    "react-dom": "catalog:prod",
+    "shadcn": "catalog:prod",
+    "sonner": "catalog:prod",
+    "tailwind-merge": "catalog:prod",
+    "tw-animate-css": "catalog:prod",
+    "zod": "catalog:prod",
+    "zustand": "catalog:prod"
+  },
+  "devDependencies": {
+    "@babel/core": "catalog:dev",
+    "@rolldown/plugin-babel": "catalog:dev",
+    "@tailwindcss/vite": "catalog:dev",
+    "@tanstack/router-plugin": "catalog:dev",
+    "@types/babel__core": "catalog:types",
+    "@types/node": "catalog:types",
+    "@types/react": "catalog:types",
+    "@types/react-dom": "catalog:types",
+    "@vitejs/plugin-react": "catalog:dev",
+    "babel-plugin-react-compiler": "catalog:dev",
+    "simple-git": "catalog:dev",
+    "tailwindcss": "catalog:dev",
+    "typescript": "catalog:build",
+    "vite": "catalog:build",
+    "vitest": "catalog:build"
+  }
+}

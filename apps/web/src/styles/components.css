@@ -1,0 +1,5 @@
+@layer components {
+  .nav-side-item {
+    @apply px-4 rounded-lg border border-transparent bg-linear-to-br hover:text-foreground hover:from-primary/20 hover:to-transparent hover:border-primary/15 hover:shadow active:from-primary/15;
+  }
+}
