@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as GraphRouteImport } from './routes/graph'
 import { Route as TimelineRouteImport } from './routes/_timeline'
 import { Route as SettingsGeneralRouteImport } from './routes/settings/general'
 import { Route as SettingsAboutRouteImport } from './routes/settings/about'
@@ -17,6 +19,16 @@ import { Route as SettingsAboutRouteImport } from './routes/settings/about'
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GraphRoute = GraphRouteImport.update({
+  id: '/graph',
+  path: '/graph',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TimelineRoute = TimelineRouteImport.update({
@@ -36,12 +48,16 @@ const SettingsAboutRoute = SettingsAboutRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof TimelineRoute
+  '/graph': typeof GraphRoute
+  '/insights': typeof InsightsRoute
   '/settings': typeof SettingsRouteWithChildren
   '/settings/about': typeof SettingsAboutRoute
   '/settings/general': typeof SettingsGeneralRoute
 }
 export interface FileRoutesByTo {
   '/': typeof TimelineRoute
+  '/graph': typeof GraphRoute
+  '/insights': typeof InsightsRoute
   '/settings': typeof SettingsRouteWithChildren
   '/settings/about': typeof SettingsAboutRoute
   '/settings/general': typeof SettingsGeneralRoute
@@ -49,18 +65,34 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_timeline': typeof TimelineRoute
+  '/graph': typeof GraphRoute
+  '/insights': typeof InsightsRoute
   '/settings': typeof SettingsRouteWithChildren
   '/settings/about': typeof SettingsAboutRoute
   '/settings/general': typeof SettingsGeneralRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/settings' | '/settings/about' | '/settings/general'
+  fullPaths:
+    | '/'
+    | '/graph'
+    | '/insights'
+    | '/settings'
+    | '/settings/about'
+    | '/settings/general'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/settings' | '/settings/about' | '/settings/general'
+  to:
+    | '/'
+    | '/graph'
+    | '/insights'
+    | '/settings'
+    | '/settings/about'
+    | '/settings/general'
   id:
     | '__root__'
     | '/_timeline'
+    | '/graph'
+    | '/insights'
     | '/settings'
     | '/settings/about'
     | '/settings/general'
@@ -68,6 +100,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   TimelineRoute: typeof TimelineRoute
+  GraphRoute: typeof GraphRoute
+  InsightsRoute: typeof InsightsRoute
   SettingsRoute: typeof SettingsRouteWithChildren
 }
 
@@ -78,6 +112,20 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/graph': {
+      id: '/graph'
+      path: '/graph'
+      fullPath: '/graph'
+      preLoaderRoute: typeof GraphRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_timeline': {
@@ -120,6 +168,8 @@ const SettingsRouteWithChildren = SettingsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   TimelineRoute: TimelineRoute,
+  GraphRoute: GraphRoute,
+  InsightsRoute: InsightsRoute,
   SettingsRoute: SettingsRouteWithChildren,
 }
 export const routeTree = rootRouteImport

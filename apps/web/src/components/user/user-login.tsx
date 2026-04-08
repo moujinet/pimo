@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, TargetAndTransition } from "motion/react";
 import { useState } from "react";
-import { CommonCard } from "../common/card";
-import { Logo } from "../logo";
+import { Logo } from "../common/logo";
+import { PileCard } from "../common/pile-card";
 import { Button } from "../ui/button";
 import {
   Dialog,
@@ -27,7 +27,7 @@ export function UserLogin() {
   };
 
   return (
-    <CommonCard className="flex flex-col gap-3">
+    <PileCard className="flex flex-col gap-3">
       <h3 className="font-bold">Hi, there ~</h3>
       <p className="text-sm text-muted-foreground">
         Sign in to start your memos, parse links instantly, and generate info cards.
@@ -65,6 +65,6 @@ export function UserLogin() {
           </div>
         </DialogContent>
       </Dialog>
-    </CommonCard>
+    </PileCard>
   );
 }

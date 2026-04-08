@@ -8,7 +8,7 @@ import {
   DEFAULT_NEUTRAL_COLORS,
   DEFAULT_PRIMARY_COLORS,
   DEFAULT_RADIUSES,
-} from "~/contracts";
+} from "~/contracts/defaults";
 import { usePageTitle } from "~/hooks/use-page-title";
 
 export const Route = createFileRoute("/settings/general")({

@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Compose } from "~/components/compose/compose";
+import { MemoList } from "~/components/memo/memo-list";
 
 export const Route = createFileRoute("/_timeline")({
   staticData: {
@@ -8,5 +10,10 @@ export const Route = createFileRoute("/_timeline")({
 });
 
 function TimelineRouteLayout() {
-  return <div className="py-6">Hello "/_timeline"!</div>;
+  return (
+    <div className="flex flex-col gap-8 p-6">
+      <Compose />
+      <MemoList />
+    </div>
+  );
 }

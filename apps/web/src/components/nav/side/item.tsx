@@ -14,14 +14,14 @@ export function NavSideItem({ label, icon, children, to, className, ...props }: 
     <Link
       to={to}
       className={cn(
-        "group flex items-center p-2 text-shadow-xs transition-colors hover:text-primary active:text-primary",
+        "group flex items-center p-2 text-shadow-xs transition-colors hover:not-aria-disabled:text-primary active:text-primary data-[status=active]:not-aria-disabled:text-primary",
         className,
       )}
       aria-label={label}
       {...props}
     >
       <span className="flex items-center gap-3">
-        <span className="opacity-60 group-hover:text-primary group-hover:opacity-100">{icon}</span>
+        <span className="transition-opacity opacity-60 group-hover:opacity-100">{icon}</span>
         <span>{label}</span>
       </span>
       {children}

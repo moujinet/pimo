@@ -1,7 +1,7 @@
 import type { Tooltip as TooltipPrimitive } from "radix-ui";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
+import { Tooltip as TooltipRoot, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 
-interface CommonTooltipProps {
+interface TooltipProps {
   children: React.ReactNode;
   content: string | React.ReactNode;
   side?: TooltipPrimitive.TooltipContentProps["side"];
@@ -11,7 +11,7 @@ interface CommonTooltipProps {
   className?: string;
 }
 
-export function CommonTooltip({
+export function Tooltip({
   children,
   content,
   side,
@@ -19,15 +19,15 @@ export function CommonTooltip({
   disabled,
   asChild,
   className,
-}: CommonTooltipProps) {
+}: TooltipProps) {
   return (
-    <Tooltip disableHoverableContent={disabled}>
+    <TooltipRoot disableHoverableContent={disabled}>
       <TooltipTrigger className={className} asChild={asChild}>
         {children}
       </TooltipTrigger>
       <TooltipContent side={side} sideOffset={sideOffset} className="text-xs">
         {content}
       </TooltipContent>
-    </Tooltip>
+    </TooltipRoot>
   );
 }

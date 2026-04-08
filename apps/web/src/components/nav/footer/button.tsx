@@ -1,4 +1,4 @@
-import { CommonTooltip } from "~/components/common/tooltip";
+import { Tooltip } from "~/components/common/tooltip";
 import { cn } from "~/lib/utils";
 
 interface NavFooterButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -8,7 +8,7 @@ interface NavFooterButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElem
 
 export function NavFooterButton({ title, children, className, ...props }: NavFooterButtonProps) {
   return (
-    <CommonTooltip disabled={!title} content={title || ""} asChild>
+    <Tooltip disabled={!title} content={title || ""} asChild>
       <button
         className={cn(
           "transition-colors hover:text-foreground/80 active:text-foreground",
@@ -19,6 +19,6 @@ export function NavFooterButton({ title, children, className, ...props }: NavFoo
       >
         {children}
       </button>
-    </CommonTooltip>
+    </Tooltip>
   );
 }

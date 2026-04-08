@@ -9,6 +9,7 @@
   },
   "rules": {
     "react-in-jsx-scope": "off",
+    "no-array-index-key": "off",
     "eslint/no-shadow": "off",
     "eslint/no-await-in-loop": "off"
   }

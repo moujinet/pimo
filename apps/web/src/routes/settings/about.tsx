@@ -1,13 +1,13 @@
+import { RiGithubFill } from "@remixicon/react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   LucideBookOpen,
   LucideChevronRight,
-  LucideCodeXml,
   LucideGitPullRequest,
   LucideExternalLink,
   LucideInfo,
 } from "lucide-react";
-import { Logo } from "~/components/logo";
+import { Logo } from "~/components/common/logo";
 import {
   Item,
   ItemActions,
@@ -16,7 +16,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from "~/components/ui/item";
-import { APP_BASE_NAME, APP_COMMIT_SHORT, APP_COMMIT_TIME, APP_VERSION } from "~/contracts";
+import { APP_BASE_NAME, APP_COMMIT_SHORT, APP_COMMIT_TIME, APP_VERSION } from "~/contracts/app";
 import { usePageTitle } from "~/hooks/use-page-title";
 
 export const Route = createFileRoute("/settings/about")({
@@ -54,7 +54,9 @@ function AboutRouteView() {
               <ItemTitle>Built</ItemTitle>
             </ItemContent>
             <ItemActions>
-              <span className="text-muted-foreground">{APP_COMMIT_TIME}</span>
+              <span className="text-muted-foreground">
+                {new Date(APP_COMMIT_TIME).toUTCString()}
+              </span>
             </ItemActions>
           </Item>
         </ItemGroup>
@@ -96,7 +98,7 @@ function AboutRouteView() {
         </Item>
         <Item size="sm">
           <ItemMedia variant="icon">
-            <LucideCodeXml />
+            <RiGithubFill />
           </ItemMedia>
           <ItemContent>
             <ItemTitle>Github</ItemTitle>

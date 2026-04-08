@@ -47,7 +47,7 @@ function RootRouteLayout() {
             </NavSidePanel>
             <main
               data-wide-layout={isWideLayout}
-              className="relative min-h-screen min-w-1/2 data-wide-layout:grow"
+              className="relative min-h-screen w-1/2 data-wide-layout:grow"
             >
               <Outlet />
             </main>
@@ -70,8 +70,8 @@ function RootRouteErrorView() {
 function NavStatistic() {
   const values = [
     { label: "memos", value: "9,999" },
-    { label: "tags", value: "999" },
-    { label: "collects", value: "99" },
+    { label: "links", value: "999" },
+    { label: "archived", value: "99" },
   ];
 
   const data = [

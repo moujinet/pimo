@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { LucideArrowLeft } from "lucide-react";
-import { APP_BASE_NAME, APP_STAGE_LABEL } from "~/contracts";
-import { CommonTooltip } from "../common/tooltip";
-import { Logo } from "../logo";
+import { APP_BASE_NAME, APP_STAGE_LABEL } from "~/contracts/app";
+import { Logo } from "../common/logo";
+import { Tooltip } from "../common/tooltip";
 
 export function NavHeader() {
   return (
@@ -16,12 +16,12 @@ export function NavHeader() {
       </Link>
 
       {/* TODO: Approve loading state, when loading the go back button should be hidden. */}
-      <CommonTooltip
+      <Tooltip
         content="Go Back"
         className="flex items-center text-primary p-1.5 rounded-full transition-colors hover:bg-accent/70 active:bg-accent"
       >
         <LucideArrowLeft size={18} />
-      </CommonTooltip>
+      </Tooltip>
     </div>
   );
 }

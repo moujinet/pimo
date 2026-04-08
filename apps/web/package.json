@@ -21,8 +21,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "catalog:assets",
-    "@fontsource/khand": "catalog:assets",
     "@tanstack/react-form": "catalog:prod",
     "@tanstack/react-query": "catalog:prod",
     "@tanstack/react-router": "catalog:prod",
@@ -30,7 +28,7 @@
     "clsx": "catalog:prod",
     "cmdk": "catalog:prod",
     "date-fns": "catalog:prod",
-    "lucide-react": "catalog:assets",
+    "frimousse": "catalog:prod",
     "motion": "catalog:prod",
     "radix-ui": "catalog:prod",
     "react": "catalog:prod",
@@ -43,6 +41,9 @@
   },
   "devDependencies": {
     "@babel/core": "catalog:dev",
+    "@fontsource-variable/dm-sans": "catalog:assets",
+    "@fontsource/khand": "catalog:assets",
+    "@remixicon/react": "catalog:assets",
     "@rolldown/plugin-babel": "catalog:dev",
     "@tailwindcss/vite": "catalog:dev",
     "@tanstack/router-plugin": "catalog:dev",
@@ -52,6 +53,7 @@
     "@types/react-dom": "catalog:types",
     "@vitejs/plugin-react": "catalog:dev",
     "babel-plugin-react-compiler": "catalog:dev",
+    "lucide-react": "catalog:assets",
     "shadcn": "catalog:dev",
     "simple-git": "catalog:dev",
     "tailwindcss": "catalog:dev",
